@@ -65,6 +65,7 @@ const DADOS={"C":{"ember-whelp":{"n":"Ember Whelp","t":"u","c":1,"a":2,"h":1,"e"
 const {C,D,H}=DADOS;
 // Só o que muda. Tudo o que não está aqui fica com o texto de hoje.
 const MUDA={
+ 'voice-of-the-fallen-isle':'A última unidade do teu cemitério começa a atravessar neste Rift.',
  'eddy-sprite':'Travessia: +1/+1 para sempre.','geyser-toad':'Travessia: Causa 1 de dano ao Riftwalker inimigo.','dew-snail':'Travessia: Cura 1.','headlong-ram':'Travessia: +1/+1 neste turno.',
  'rain-tender':'Ao entrar: As tuas cartas a atravessar ficam 1 turno mais perto.','fertile-water':'As tuas cartas a atravessar ficam 1 turno mais perto. Cura 2.',
  'tribopower-the-merchant':'Guarda. Única. Limite 1. Podes pôr duas cartas por turno neste Rift. Cada turno: Aposta: as tuas cartas a atravessar ficam 1 turno mais perto, compras, ou sofres 2 de dano.',
@@ -77,12 +78,13 @@ const MUDA={
  'whirlwind':'Quando o inimigo põe uma Ação neste Rift: Anula-a.','inverted-reflection':'Quando uma inimiga ataca neste Rift: Troca o ataque e a vida dela nesse turno.',
  'sand-in-the-eyes':'Quando uma inimiga ataca neste Rift: Esgota-a. Não chega a bater.','body-of-stone':'Quando uma inimiga ataca neste Rift: A tua unidade recebe Inquebrável nesse turno.',
  'sentinels-eye':'Quando uma inimiga com Furtivo ataca neste Rift: Perde Furtivo nesse turno. Compra uma carta.','homeward-breeze':'Quando uma unidade tua ia ser destruída neste Rift: Volta à tua mão.'};
-const PODER={'berta-fole':'Uma unidade tua recebe +2/+1 para sempre.','inacio-mare-baixa':'Escolhe um Rift: neste turno, as tuas unidades passam pela inimiga da frente. Compra uma carta.','cassia-cinza':'Cria duas Faúlhas 1/1.','maren-jardim':'Cura 2. Compra uma carta.','mono-forja':'Causa 2 de dano ao Riftwalker inimigo.','mono-raiz':'Uma unidade tua recebe +1/+1 para sempre. Outra recebe Penetração para sempre.','mono-mare':'Põe na tua mão uma Cloudling 1/1 com Esquivo. Compra uma carta.','mono-veu':'Devolve à tua mão a última unidade do teu cemitério.',tarek:'Uma unidade tua recebe +2/+0 neste turno.',bram:'Cria uma Thornling 1/3.',sela:'Devolve uma unidade pequena ou média à mão de quem a tem.',vesk:'Põe no cemitério as 3 cartas de cima do baralho inimigo.',kaelen:'Causa 1 de dano a uma unidade. Compra uma carta.',morwen:'Sacrifica uma unidade. Outra recebe +3/+3 para sempre.'};
+const PODER={'berta-fole':'Uma unidade tua recebe +2/+1 para sempre.','inacio-mare-baixa':'Escolhe um Rift: neste turno, as tuas unidades passam pela inimiga da frente. Compra uma carta.','cassia-cinza':'Cria duas Faúlhas 1/1.','maren-jardim':'Cura 2. Compra uma carta.','mono-forja':'Causa 2 de dano ao Riftwalker inimigo.','mono-raiz':'Uma unidade tua recebe +1/+1 para sempre. Outra recebe Penetração para sempre.','mono-mare':'Põe na tua mão uma Cloudling 1/1 com Esquivo. Compra uma carta.','mono-veu':'Escolhe um Rift: a última unidade do teu cemitério começa a atravessar aí.',tarek:'Uma unidade tua recebe +2/+0 neste turno.',bram:'Cria uma Thornling 1/3.',sela:'Devolve uma unidade pequena ou média à mão de quem a tem.',vesk:'Põe no cemitério as 3 cartas de cima do baralho inimigo.',kaelen:'Causa 1 de dano a uma unidade. Compra uma carta.',morwen:'Sacrifica uma unidade. Outra recebe +3/+3 para sempre.'};
 for(const id in C){const c=C[id];if(c.t=='r')c.t=['dragon-rune','living-vent','hanging-garden','tide-clock','shield-totem','altar-of-light'].includes(id)?'r':'q';
  c.w=c.c<=2?0:c.c<=4?1:2;c.x=MUDA[id]||c.o||'';c.m=c.t=='s'?'sai':MUDA[id]?'muda':'igual'}
 C['lightning-falcon'].w=0;
 for(const h in H)H[h].x=PODER[h];
 // Um nono baralho só para mostrar as mecânicas que não estão nos outros oito.
+D.veu.l[D.veu.l.indexOf('void-stalker')]='reborn-hydra'; // Drowned Choir: uma Void Stalker dá lugar a uma Hydra
 D.raras={n:'Curiosidades',ch:'kaelen',l:['puregreatness-the-conqueror','xacer-the-serene','tribopower-the-merchant',...['voidworm','glass-dragon','lightning-falcon','shapeless-slime','ancient-mammoth','altar-of-light','leaf-larva','magma-ape','volcanos-fury','heat-wave','swapped-eggs','hypnotic-song','homeward-breeze','body-of-stone','nest-keeper','taunting-rooster','cinder-fox'].flatMap(x=>[x,x])].slice(0,36)};
 const RIFT={corrente:{n:'Corrente',x:'Aqui, nenhuma carta demora mais de 1 turno.'},vento:{n:'Vento',x:'As unidades chegam com +1 de ataque.'},abrigo:{n:'Abrigo',x:'As unidades chegam com +2 de vida.'},
  eco:{n:'Fonte',x:'Quando uma carta tua acaba de atravessar aqui, compras 1 carta.'},fome:{n:'Fome',x:'Quem destruir uma unidade aqui cura 2.'},tempestade:{n:'Tempestade',x:'No fim de cada turno, a unidade da frente de cada lado leva 1 de dano.'}};
@@ -90,7 +92,7 @@ const RIFT={corrente:{n:'Corrente',x:'Aqui, nenhuma carta demora mais de 1 turno
 const limite=s=>Math.min(3,(s.t+1>>1)+(s.cresce?0:1));
 // O que cada carta precisa de ter neste Rift para se poder pôr: e inimiga, m minha, q qualquer.
 const ALVO={'magma-jet':'e','last-breath':'e','updraft':'q','turf-war':'e','fresh-sap':'m','reflection-in-the-water':'m','shadow-pact':'m','gift-of-the-winds':'m','living-crystal':'m','bottomless-rift':'e'};
-const ALVOP={'berta-fole':'m','mono-raiz':'m',kaelen:'e',tarek:'m',sela:'e','inacio-mare-baixa':'l'};
+const ALVOP={'berta-fole':'m','mono-raiz':'m',kaelen:'e',tarek:'m',sela:'e','inacio-mare-baixa':'l','mono-veu':'l'};
 const MAISOPCAO={'heat-wave':'Ampliar','high-tide':'Ampliar','glass-dragon':'Pôr já, com 1 de vida'};
 let acaso=Math.random;
 const dado=n=>acaso()*n|0,NO=()=>{};
@@ -113,12 +115,13 @@ function alvos(s,w,tipo,l,id){const e=s.p[1-w].l[l].u.filter(visivel),m=s.p[w].l
 function pode(s,w,c,l){const id=c.id,p=s.p[w],a=p.l[l],k=C[id];
  if(s.over!=null||a.c||p.cd[id]||a.used>=(a.u.some(u=>u.id=='tribopower-the-merchant')?2:1)||(!a.used&&p.l.filter(x=>x.used).length>=limite(s)))return false;
  if(k.t=='q'||id=='lightning-falcon')return !a.s;if(k.t=='r')return !a.r;if(id=='voidworm')return !a.b&&a.u.length<2;if(k.t=='u')return cabe(a);
+ if(id=='voice-of-the-fallen-isle')return temMorta(s,w,l);
  return !ALVO[id]||alvos(s,w,ALVO[id],l,id).length>0}
 // Empurrão: uma vez por turno, uma carta da mão largada numa que atravessa fá-la avançar 1 turno.
 const podeEmpurrar=(s,w,l)=>s.over==null&&!s.p[w].emp&&!!s.p[w].l[l].c;
 function empurra(s,w,i,l,ev=NO){const p=s.p[w];if(!p.hand[i]||!podeEmpurrar(s,w,l))return false;const[c]=p.hand.splice(i,1);p.cem.push(c);p.emp=true;ev(`${C[c.id].n} dá um empurrão.`,{w,l});anda(s,w,l,ev,true);return true}
 function podePoder(s,w,l){const p=s.p[w];if(s.over!=null||p.usou||p.sp<H[p.ch].p)return false;const t=ALVOP[p.ch];
- if(p.ch=='cassia-cinza')return p.l.some(cabe);if(p.ch=='mono-veu')return p.cem.some(c=>C[c.id].t=='u');return !t||(t=='l'?s.p[1-w].l[l].u.length>0&&p.l[l].u.length>0:alvos(s,w,t,l,p.ch).length>0)}
+ if(p.ch=='cassia-cinza')return p.l.some(cabe);if(p.ch=='mono-veu')return temMorta(s,w,l);return !t||(t=='l'?s.p[1-w].l[l].u.length>0&&p.l[l].u.length>0:alvos(s,w,t,l,p.ch).length>0)}
 function mao(s,w,c){if(s.p[w].hand.length<9)s.p[w].hand.push(c);else s.p[w].cem.push(c)}
 function compra(s,w,n,ev=NO){const p=s.p[w];while(n-->0&&p.deck.length&&p.hand.length<9){const c=p.deck.pop();
  if(c.id=='cloud-egg'){ev(`${w?nome(p)+' comprou':'Compraste'} um Ovo de Nuvem: nasce uma Cloudling do outro lado.`,{w:1-w});p.cem.push(c);nasce(s,1-w,dado(3),carta('cloudling'),ev);n++}else p.hand.push(c)}}
@@ -145,7 +148,9 @@ function fere(s,w,l,u,n,ev,mata){if(!s.p[w].l[l].u.includes(u)||n<=0||tem(u,'Roc
 function cansa(u,n){u.cans=true;u.st=Math.max(u.st,n)}
 function descarta(s,w,ev){const p=s.p[w];if(p.hand.length){const[c]=p.hand.splice(dado(p.hand.length),1);p.cem.push(c);ev(`${w?nome(p)+' descarta':'Descartas'} ${C[c.id].n}.`,{w})}}
 function aproxima(s,w,ev){for(let l=0;l<3;l++)if(s.p[w].l[l].c)anda(s,w,l,ev,true)}
-const voz=(s,w,ev)=>{const c=s.p[w].cem;for(let i=c.length;i--;)if(C[c[i].id].t=='u'){const[x]=c.splice(i,1);mao(s,w,x);ev(`${C[x.id].n} volta do cemitério para a mão.`,{w});return}};
+// A última unidade do cemitério começa a atravessar no Rift l.
+const temMorta=(s,w,l)=>!s.p[w].l[l].c&&cabe(s.p[w].l[l])&&s.p[w].cem.some(c=>C[c.id].t=='u');
+const renasce=(s,w,l,ev)=>{const p=s.p[w],a=p.l[l];for(let i=p.cem.length;i--;)if(C[p.cem[i].id].t=='u'){const[c]=p.cem.splice(i,1),d=demora(s,w,c.id,l);ev(`${C[c.id].n} volta do cemitério.`,{w,l});if(d)a.c={id:c.id,c,left:d,d};else chega(s,w,l,c,ev);return}};
 const alheia=(s,w,l,f)=>acha(s,1-w,l,u=>visivel(u)&&(!f||f(u)));
 const ENTRA={
  'gentle-blossom':(s,w,l,u,ev)=>cura(s,w,2,ev),'curious-owl':(s,w,l,u,ev)=>compra(s,w,1,ev),'songbird-choir':(s,w)=>{s.p[w].sp++},
@@ -187,7 +192,7 @@ function acao(s,w,l,c,ev,o={}){const id=c.id,p=s.p[w],e=s.p[1-w],n=o.z?2:1,q=x=>
   'growing-eruption':()=>{dano(s,1-w,2+2*p.erup,ev,'Growing Eruption');p.erup++;p.deck.splice(dado(p.deck.length+1),0,c)},
   'heat-wave':()=>{for(const y of[1-w,w])for(let j=0;j<3;j++)for(const u of[...s.p[y].l[j].u])fere(s,y,j,u,2*n,ev)},
   'volcanos-fury':()=>p.l.flatMap(L=>L.u).filter(u=>!u.novo&&!u.st).sort((a,b)=>b.a-a.a).slice(0,3).forEach(u=>{u.a+=2;u.ta+=2;u.tk=[...u.tk,'Excesso']}),
-  'voice-of-the-fallen-isle':()=>voz(s,w,ev),
+  'voice-of-the-fallen-isle':()=>renasce(s,w,l,ev),
   'price-of-silence':()=>{const escolhe=s.esc??(e.hand.length<2||p.hand.length>6?'d':acaso()<.5?'d':'c');if(escolhe=='d'){descarta(s,1-w,ev);descarta(s,1-w,ev)}else{ev(w?`${nome(p)} compra duas cartas.`:'Compras duas cartas.',{w});compra(s,w,2,ev)}},
   'shared-curse':()=>{let m=0;const z=s.uid++;for(const j of outras(l))for(const u of e.l[j].u)if(visivel(u)&&m<2){u.mal=z;m++;ev(`${C[u.id].n} fica amaldiçoada.`,{w:1-w,l:j,k:u.k})}},
   'swapped-eggs':()=>{for(let j=0;j<3;j++)e.deck.splice(dado(e.deck.length+1),0,carta('cloud-egg'));compra(s,w,1,ev)},
@@ -214,7 +219,7 @@ function poder(s,w,l,ev=NO,o={}){const p=s.p[w],e=s.p[1-w],h=H[p.ch];if(!podePod
  const m=p.l[l].u.find(u=>u.k==o.k)||p.l[l].u[0],x=e.l[l].u.find(u=>u.k==o.k&&visivel(u))||alvos(s,w,'e',l,p.ch)[0];
  ({'berta-fole':()=>cresce(s,w,l,m,2,1,ev),'inacio-mare-baixa':()=>{p.l[l].passa=true;compra(s,w,1,ev)},'cassia-cinza':()=>{nasce(s,w,l,carta('sparkling'),ev);nasce(s,w,l,carta('sparkling'),ev)},
   'maren-jardim':()=>{cura(s,w,2,ev);compra(s,w,1,ev)},'mono-forja':()=>dano(s,1-w,2,ev,'Poder'),'mono-raiz':()=>{cresce(s,w,l,m,1,1,ev);const[,y]=acha(s,w,l,u=>u!=m&&!tem(u,'Excesso'));if(y)dar(y,'Excesso')},
-  'mono-mare':()=>{mao(s,w,carta('cloudling'));compra(s,w,1,ev)},'mono-veu':()=>voz(s,w,ev),kaelen:()=>{fere(s,1-w,l,x,1,ev);compra(s,w,1,ev)}})[p.ch]();
+  'mono-mare':()=>{mao(s,w,carta('cloudling'));compra(s,w,1,ev)},'mono-veu':()=>renasce(s,w,l,ev),kaelen:()=>{fere(s,1-w,l,x,1,ev);compra(s,w,1,ev)}})[p.ch]();
  for(const L of p.l){for(const u of L.u)if(u.id=='patient-crane'&&!u.nd){u.nd=1;p.sp++}if(L.r&&L.r.id=='tide-clock')compra(s,w,1,ev)}return true}
 function comeca(s,ev=NO){const w=s.who,p=s.p[w];s.t++;p.usou=p.emp=false;for(const x of s.p)x.arm=0;
  for(const k in p.cd)if(!--p.cd[k])delete p.cd[k];if(s.t>2)p.sp++;
@@ -348,7 +353,7 @@ async function nova(){const n=++corre,k=Object.keys(D).filter(x=>x!=op.d&&x!='ra
 function final(){abre(S.over?`${nome(S.p[1])} ganhou`:'Ganhaste!',`<p>Foram ${S.t} turnos, contando os dois. Ficaste com ${S.p[0].v} de vida e o adversário com ${S.p[1].v}.</p>`,[['Jogar outra vez',nova],['Mudar de baralho ou de Rifts',menu]])}
 function falaSel(){const c=S.p[0].hand[sel],m=MAISOPCAO[c.id];diz(fala(c.id)+' Escolhe um Rift.');if(m){const b=document.createElement('button');b.textContent=`${m}: ${z?'sim':'não'}`;b.onclick=()=>{z=+!z;falaSel();pinta(S)};$('#msg').append(b)}}
 $('#h').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=+b.dataset.h,c=S.p[0].hand[i];if(busy||S.who){return}
- if(![0,1,2].some(l=>pode(S,0,c,l)||podeEmpurrar(S,0,l))){sel=null;pinta(S);diz(`${fala(c.id)} ${S.p[0].cd[c.id]?'Está em Recarga.':S.p[0].l.filter(x=>x.used).length>=limite(S)?'Já puseste todas as cartas deste turno.':ALVO[c.id]?'Precisa de um alvo num Rift livre.':'Não tens um Rift livre para ela.'}`);return}z=0;sel=sel==i?null:i;if(sel!=null)falaSel();else dica();pinta(S)};
+ if(![0,1,2].some(l=>pode(S,0,c,l)||podeEmpurrar(S,0,l))){sel=null;pinta(S);diz(`${fala(c.id)} ${c.id=='voice-of-the-fallen-isle'&&!S.p[0].cem.some(x=>C[x.id].t=='u')?'Ainda não tens unidades no cemitério.':S.p[0].cd[c.id]?'Está em Recarga.':S.p[0].l.filter(x=>x.used).length>=limite(S)?'Já puseste todas as cartas deste turno.':ALVO[c.id]?'Precisa de um alvo num Rift livre.':'Não tens um Rift livre para ela.'}`);return}z=0;sel=sel==i?null:i;if(sel!=null)falaSel();else dica();pinta(S)};
 $('#pw').onclick=async()=>{if(busy||S.who)return;const P=S.p[0],h=H[P.ch],t=`Poder: ${h.x}`;if(![0,1,2].some(l=>podePoder(S,0,l))){sel=null;pinta(S);diz(`${t} ${P.usou?'Já o usaste neste turno.':P.sp<h.p?`Tens ${P.sp} de ${h.p} Centelhas.`:'Agora não tem alvo.'}`);return}
  if(sel!=-1){sel=-1;pinta(S);diz(`${t} ${ALVOP[P.ch]?'Escolhe um Rift.':'Toca outra vez para usar.'}`);return}if(ALVOP[P.ch]){sel=null;pinta(S);dica();return}const n=corre;await corrida((s,ev)=>poder(s,0,0,ev));if(n==corre&&S.over==null)dica()};
 $('#m').onclick=async e=>{if(busy)return;const L=e.target.closest('.lane.ok,.lane.emp'),q=e.target.closest('[data-r]'),x=e.target.closest('[data-u]'),y=e.target.closest('[data-i]');
